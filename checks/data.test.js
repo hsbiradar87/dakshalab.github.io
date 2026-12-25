@@ -8,16 +8,16 @@ const D = JSON.parse(load());
 test("phone numbers are 91 + 10 digits", () => {
   for (const k of ["phone", "whatsapp"]) assert.match(D.CONFIG[k], /^91[6-9]\d{9}$/, k);
 });
-test("every test has an id, a name, a price and a known category", () => {
+test("every test has an id, a name, a valid price and a known category", () => {
   for (const t of D.TESTS) {
-    assert.ok(t.id && t.name && t.price > 0, JSON.stringify(t));
+    assert.ok(t.id && t.name && (t.price || 0) >= 0, JSON.stringify(t));
     assert.ok(D.CATEGORIES.includes(t.category), `${t.name}: unknown category "${t.category}"`);
   }
 });
-test("every package has an id, a name and a price below its crossed-out price", () => {
+test("every package has an id, a name, and a price below its crossed-out price", () => {
   for (const p of D.PACKAGES) {
-    assert.ok(p.id && p.name && p.price > 0, JSON.stringify(p));
-    if (p.mrp) assert.ok(p.price < p.mrp, `${p.name}: price is not below the crossed-out price`);
+    assert.ok(p.id && p.name && (p.price || 0) >= 0, JSON.stringify(p));
+    if (p.mrp && p.price) assert.ok(p.price < p.mrp, `${p.name}: price is not below the crossed-out price`);
   }
 });
 test("no test or package id is used twice", () => {

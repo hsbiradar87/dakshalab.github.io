@@ -39,6 +39,8 @@ const NAV = [
 
 /* ---------- small helpers used by every page ---------- */
 const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+/* a price of 0 (or empty) means it is not set yet */
+const priceText = n => (n > 0 ? inr(n) : (SITE.text.tests || {}).noPrice || "Ask for price");
 /* {{setting}} → value from config.js (repeats so settings inside settings also work) */
 const tpl = str => { let out = String(str); for (let i = 0; i < 3 && out.includes("{{"); i++) out = out.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, k) => { const v = k.split(".").reduce((o, p) => (o == null ? o : o[p]), SITE); return v == null ? m : v; }); return out; };
 const waUrl = msg => "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(tpl(msg));

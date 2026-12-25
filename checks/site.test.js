@@ -68,6 +68,28 @@ test("a wrong address shows a working page-not-found page", async () => {
   await ctx.close();
 });
 
+test("no price is shown while prices are not set (0)", async () => {
+  for (const file of PAGES) {
+    const { ctx, page } = await visit(file);
+    if (await page.evaluate(() => [...TESTS, ...PACKAGES].some(x => x.price > 0))) { await ctx.close(); return; }
+    assert.doesNotMatch(await page.locator("html").innerHTML(), /₹|% off|Infinity|NaN/, file);
+    await ctx.close();
+  }
+});
+
+test("prices, discounts and totals show once they are filled in", async () => {
+  const { ctx, page } = await visit("policies.html");
+  const priced = fs.readFileSync(path.join(ROOT, "data.js"), "utf8") + "\nTESTS.forEach(t => t.price = 100); PACKAGES.forEach(p => { p.price = 500; p.mrp = 1000; });";
+  await page.route(/\/data\.js$/, r => r.fulfill({ contentType: "text/javascript", body: priced }));
+  await page.goto(origin + BASE + "packages.html");
+  assert.match(await page.locator("#package-grid article").first().innerText(), /₹500[\s\S]*₹1,000[\s\S]*50% off/);
+  await page.goto(origin + BASE + "tests.html");
+  await page.locator("[data-add]").nth(0).click();
+  await page.locator("[data-add]").nth(1).click();
+  assert.match(await page.locator("#tray").innerText(), /₹200/);
+  await ctx.close();
+});
+
 test("search filters the tests, and shows help when nothing matches", async () => {
   const { ctx, page } = await visit("tests.html");
   const all = await page.locator("#test-grid article").count();

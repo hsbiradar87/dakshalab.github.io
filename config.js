@@ -67,8 +67,8 @@ const CONFIG = {
   ],
   "callbackTime": "30 minutes",
   "offer": {
-    "show": true,
-    "text": "Dasara offer: Executive Health Checkup at ₹2,999 (save ₹1,800)",
+    "show": false,
+    "text": "",
     "link": "packages.html"
   },
   "pathologist": {
@@ -103,7 +103,7 @@ const CONFIG = {
       "titleHighlight": "Accurate Reports, Delivered Fast",
       "intro": "Qualified pathologists and modern automated analyzers, conveniently located inside {{hospital.name}}. Walk in or book an appointment; most routine reports reach your WhatsApp the same day.",
       "waButton": "Book Appointment on WhatsApp",
-      "testsButton": "View Tests & Prices",
+      "testsButton": "View Tests",
       "searchPlaceholder": "Search a test, e.g. thyroid, sugar, vitamin",
       "stepsTitle": "Book your visit: 3 easy ways",
       "steps": [
@@ -141,7 +141,7 @@ const CONFIG = {
       "popularTitle": "Popular Tests",
       "popularIntro": "Tap + Add to select multiple tests and book them together.",
       "packagesTitle": "Health Checkup Packages",
-      "packagesIntro": "Complete checkups at a fraction of the individual test price.",
+      "packagesIntro": "Complete checkups that bring the most useful tests together in one visit.",
       "whyTitle": "Why {{city}} Families Choose {{name}}",
       "why": [
         {
@@ -173,17 +173,18 @@ const CONFIG = {
       "rxButton": "Send Prescription"
     },
     "tests": {
-      "title": "Tests & Prices",
-      "intro": "Transparent prices, no hidden charges. Select multiple tests and book one appointment for all of them.",
+      "title": "Our Tests",
+      "intro": "Select multiple tests and book one appointment for all of them. Ask us for current prices by phone or WhatsApp.",
+      "noPrice": "Ask for price",
       "searchPlaceholder": "Search tests: sugar, thyroid, vitamin, fever…",
       "sortLabel": "Sort",
-      "printButton": "🖨 Price list",
+      "printButton": "🖨 Print list",
       "notFoundTitle": "Can't find your test?",
       "notFoundText": "We do many more tests than listed here. Ask us on WhatsApp.",
       "notFoundButton": "Ask on WhatsApp",
       "note": "Please note: test information here is general guidance, not medical advice. Your doctor should decide which tests you need and interpret your results.",
       "fastingNote": "Fasting means no food or drinks except plain water. Keep taking regular medicines unless your doctor says otherwise. For thyroid tests, give the sample before your thyroid tablet.",
-      "priceListTitle": "{{name}}, {{city}}: Price List",
+      "priceListTitle": "{{name}}, {{city}}: Test List",
       "addButton": "+ Add",
       "addedButton": "✓ Added",
       "trayBook": "Book appointment →"

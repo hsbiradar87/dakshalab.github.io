@@ -11,7 +11,7 @@ const S = {
   files: {},          // new images to include in the download, e.g. { "logo.png": Blob }
   dirty: false,
 };
-const DRAFT_KEY = "daksha-admin-draft";
+const DRAFT_KEY = "daksha-admin-draft-2";
 try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if (d && d.cfg && d.data) { const merge = (a, b) => { for (const k in b) a[k] = (a[k] && b[k] && typeof a[k] === "object" && !Array.isArray(a[k]) && typeof b[k] === "object" && !Array.isArray(b[k])) ? merge(a[k], b[k]) : b[k]; return a; }; S.cfg = merge(S.cfg, d.cfg); S.data = { ...S.data, ...d.data }; S.restored = true; } } catch {}
 
 const $ = s => document.querySelector(s);
@@ -207,11 +207,11 @@ const SECTIONS = {
     group("Test categories", [field(S.data, "CATEGORIES", "Categories (one per line, used for filter buttons)", { type: "lines", rows: 5 })]),
     group(`Tests (${S.data.TESTS.length})`, [listEditor({
       list: S.data.TESTS, addLabel: "Add test",
-      summary: t => `${h(t.name || "New test")} · ₹${h(t.price)}`,
+      summary: t => `${h(t.name || "New test")} · ${t.price > 0 ? "₹" + h(t.price) : "no price"}`,
       blank: () => ({ id: "", name: "", category: S.data.CATEGORIES[0] || "", includes: "", price: 0, fasting: 0, report: "Same day" }),
       fields: (t, up) => [
         field(t, "name", "Test name", { onChange: () => { if (!t.id) t.id = slug(t.name); up(); } }),
-        grid(field(t, "price", "Price (₹)", { type: "number", onChange: up }), field(t, "category", "Category", { type: "select", options: S.data.CATEGORIES })),
+        grid(field(t, "price", "Price (₹)", { type: "number", onChange: up, help: "0 = shows Ask for price" }), field(t, "category", "Category", { type: "select", options: S.data.CATEGORIES })),
         field(t, "includes", "What it includes"),
         grid(field(t, "fasting", "Fasting hours (0 = none)", { parse: fastingParse, help: "e.g. 0, 8 or 10–12" }), field(t, "report", "Report time", { placeholder: "Same day" })),
         field(t, "note", "Extra note (optional)"),
@@ -222,11 +222,11 @@ const SECTIONS = {
   "Packages": () => [
     group(`Health packages (${S.data.PACKAGES.length})`, [listEditor({
       list: S.data.PACKAGES, addLabel: "Add package",
-      summary: p => `${h(p.name || "New package")} · ₹${h(p.price)}`,
+      summary: p => `${h(p.name || "New package")} · ${p.price > 0 ? "₹" + h(p.price) : "no price"}`,
       blank: () => ({ id: "", name: "", price: 0, mrp: 0, parameters: 0, fasting: 0, idealFor: "", includes: [] }),
       fields: (p, up) => [
         field(p, "name", "Package name", { onChange: () => { if (!p.id) p.id = slug(p.name); up(); } }),
-        grid(field(p, "price", "Price (₹)", { type: "number", onChange: up }), field(p, "mrp", "Crossed-out price (₹, 0 = none)", { type: "number" })),
+        grid(field(p, "price", "Price (₹)", { type: "number", onChange: up, help: "0 = shows Ask for price" }), field(p, "mrp", "Crossed-out price (₹, 0 = none)", { type: "number" })),
         grid(field(p, "parameters", "No. of parameters", { type: "number" }), field(p, "fasting", "Fasting hours", { parse: fastingParse })),
         field(p, "idealFor", "Ideal for"),
         field(p, "includes", "Includes (one per line)", { type: "lines", rows: 5 }),
@@ -349,12 +349,12 @@ function validate() {
   const ids = new Set();
   S.data.TESTS.forEach((t, i) => {
     if (!t.name) errs.push(`Test #${i + 1} has no name.`);
-    if (!(t.price > 0)) errs.push(`Test "${t.name || i + 1}" needs a price.`);
+    if (t.price < 0) errs.push(`Test "${t.name || i + 1}" has a price below 0.`);
     if (!t.id) t.id = slug(t.name);
     if (ids.has(t.id)) t.id = t.id + "-" + i;
     ids.add(t.id);
   });
-  S.data.PACKAGES.forEach((p, i) => { if (!p.name) errs.push(`Package #${i + 1} has no name.`); if (!(p.price > 0)) errs.push(`Package "${p.name || i + 1}" needs a price.`); if (!p.id) p.id = slug(p.name); });
+  S.data.PACKAGES.forEach((p, i) => { if (!p.name) errs.push(`Package #${i + 1} has no name.`); if (p.price < 0) errs.push(`Package "${p.name || i + 1}" has a price below 0.`); if (!p.id) p.id = slug(p.name); });
   return errs;
 }
 

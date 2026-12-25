@@ -13,6 +13,12 @@ function findItem(key) {
   const t = TESTS.find(x => x.id === key); return t && { key, name: t.name, price: t.price, fasting: t.fasting };
 }
 
+/* ---------- prices: hidden until real ones are filled in (0 = not set) ---------- */
+const HAS_PRICES = [...TESTS, ...PACKAGES].some(x => x.price > 0);
+const totalOf = items => (items.length && items.every(i => i.price > 0) ? items.reduce((s, i) => s + i.price, 0) : 0);
+const withPrice = i => i.name + (i.price > 0 ? " (" + inr(i.price) + ")" : "");
+const pricier = (a, b) => (b.price > 0) - (a.price > 0); // tests without a price go last
+
 /* ---------- selection basket (remembered while browsing) ---------- */
 const Basket = {
   load() { try { return JSON.parse(sessionStorage.getItem("daksh-basket") || "[]").filter(findItem); } catch { return []; } },
@@ -31,7 +37,7 @@ document.addEventListener("click", e => {
   if (!b) return;
   const i = findItem(b.dataset.share);
   const url = location.href.replace(/[^/]*$/, "") + (i.key.startsWith("pkg:") ? "packages.html" : "tests.html?q=" + encodeURIComponent(i.name));
-  const text = `${i.name} at ${SITE.name}, Bagalkot: ${inr(i.price)} · walk-in or book an appointment.`;
+  const text = `${i.name} at ${SITE.name}, Bagalkot${i.price > 0 ? ": " + inr(i.price) : ""} · walk-in or book an appointment.`;
   if (navigator.share) navigator.share({ title: SITE.name, text, url }).catch(() => {});
   else window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank");
 });
@@ -52,7 +58,7 @@ function testCard(t) {
     <div class="mt-3 flex flex-wrap items-center gap-2">${fastBadge(t.fasting)}<span class="chip bg-sky-50 text-sky-800">Report: ${esc(t.report || "Same day")}</span></div>
     ${t.note ? `<p class="mt-2 text-xs text-slate-500">${esc(t.note)}</p>` : ""}
     <div class="mt-4 flex items-center justify-between gap-3">
-      <span class="text-2xl font-bold text-slate-900">${inr(t.price)}</span>
+      <span class="${t.price > 0 ? "text-2xl font-bold text-slate-900" : "text-sm text-slate-600"}">${esc(priceText(t.price))}</span>
       <button data-add="${t.id}" class="${sel ? "btn-added" : "btn-outline"} !px-4 !py-2 text-sm">${esc(sel ? (SITE.text.tests.addedButton || "✓ Added") : (SITE.text.tests.addButton || "+ Add"))}</button>
     </div>
   </article>`;
@@ -60,20 +66,20 @@ function testCard(t) {
 
 function packageCard(p, compact) {
   const key = "pkg:" + p.id, sel = Basket.has(key);
-  const save = p.mrp ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+  const save = p.mrp > p.price && p.price > 0 ? Math.round((1 - p.price / p.mrp) * 100) : 0;
   return `<article class="card relative flex flex-col ${p.featured ? "!ring-2 !ring-teal-600 shadow-md" : ""}">
-    ${p.featured ? '<span class="absolute -top-3 left-6 rounded-full bg-teal-700 px-3 py-1 text-xs font-semibold text-white">Best value</span>' : ""}
+    ${p.featured && p.price > 0 ? '<span class="absolute -top-3 left-6 rounded-full bg-teal-700 px-3 py-1 text-xs font-semibold text-white">Best value</span>' : ""}
     <div class="flex items-start justify-between gap-3"><h3 class="text-lg font-semibold text-slate-900">${esc(p.name)}</h3>${shareBtn(key)}</div>
     <p class="mt-1 text-sm text-slate-500">${p.parameters}+ parameters · ${esc(p.idealFor)}</p>
     <div class="mt-4 flex items-baseline gap-2">
-      <span class="text-3xl font-bold text-slate-900">${inr(p.price)}</span>
-      ${p.mrp ? `<span class="text-sm text-slate-400 line-through">${inr(p.mrp)}</span><span class="chip bg-rose-50 text-rose-700">${save}% off</span>` : ""}
+      <span class="${p.price > 0 ? "text-3xl font-bold text-slate-900" : "text-sm text-slate-600"}">${esc(priceText(p.price))}</span>
+      ${save ? `<span class="text-sm text-slate-400 line-through">${inr(p.mrp)}</span><span class="chip bg-rose-50 text-rose-700">${save}% off</span>` : ""}
     </div>
     ${compact ? "" : `<ul class="mt-4 flex-1 space-y-1.5 text-sm text-slate-700">${p.includes.map(i => `<li class="flex gap-2"><span class="text-teal-700">✓</span>${esc(i)}</li>`).join("")}</ul>`}
     <div class="mt-4">${fastBadge(p.fasting)}</div>
     <div class="mt-5 grid grid-cols-2 gap-2">
       <a href="book.html?items=${encodeURIComponent(key)}" class="btn-primary !py-2.5 text-sm">${esc(SITE.text.packages.bookButton || "Book Now")}</a>
-      <a href="${waUrl(`Hello ${SITE.name}, I want to book the ${p.name} (${inr(p.price)}). Please give me an appointment.`)}" target="_blank" rel="noopener" class="btn-wa-outline !py-2.5 text-sm">WhatsApp</a>
+      <a href="${waUrl(`Hello ${SITE.name}, I want to book the ${withPrice(p)}. Please give me an appointment.`)}" target="_blank" rel="noopener" class="btn-wa-outline !py-2.5 text-sm">WhatsApp</a>
     </div>
   </article>`;
 }
@@ -84,10 +90,11 @@ function renderTray() {
   if (!tray) return;
   const items = Basket.load().map(findItem);
   if (!items.length) { tray.classList.add("hidden"); return; }
-  const total = items.reduce((s, i) => s + i.price, 0);
+  const total = totalOf(items);
   tray.classList.remove("hidden");
   tray.querySelector("[data-count]").textContent = items.length + (items.length === 1 ? " test selected" : " tests selected");
   tray.querySelector("[data-total]").textContent = inr(total);
+  tray.querySelector("[data-total]").parentElement.classList.toggle("hidden", !total);
   tray.querySelector("[data-book]").href = "book.html?items=" + encodeURIComponent(items.map(i => i.key).join(","));
 }
 
@@ -124,8 +131,8 @@ function initTests() {
   const draw = () => {
     const q = search.value.trim().toLowerCase();
     let list = TESTS.filter(t => (cat === "All" || t.category === cat) && (t.name + " " + t.includes + " " + t.category).toLowerCase().includes(q));
-    if (sort.value === "low") list = [...list].sort((a, b) => a.price - b.price);
-    if (sort.value === "high") list = [...list].sort((a, b) => b.price - a.price);
+    if (sort.value === "low") list = [...list].sort((a, b) => pricier(a, b) || a.price - b.price);
+    if (sort.value === "high") list = [...list].sort((a, b) => pricier(a, b) || b.price - a.price);
     if (sort.value === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     grid.innerHTML = list.map(testCard).join("");
     empty.classList.toggle("hidden", list.length > 0);
@@ -135,17 +142,20 @@ function initTests() {
   chips.addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; draw(); } });
   search.addEventListener("input", debounce(draw, 150));
   sort.addEventListener("change", draw);
+  if (!HAS_PRICES) sort.querySelectorAll('[value="low"], [value="high"]').forEach(o => o.remove());
   const initial = new URLSearchParams(location.search).get("q");
   if (initial) search.value = initial;
   draw(); bindAddButtons(grid, draw); renderTray();
 
   // printable price list
   const pl = document.getElementById("price-list");
+  const priceCell = x => (HAS_PRICES ? `<td class="text-right">${esc(priceText(x.price))}</td>` : "");
+  if (!HAS_PRICES) pl.closest("table").querySelector("th:last-child").remove();
   pl.innerHTML = CATEGORIES.map(c => {
-    const rows = TESTS.filter(t => t.category === c).map(t => `<tr><td>${esc(t.name)}</td><td>${esc(fastingText(t.fasting))}</td><td class="text-right">${inr(t.price)}</td></tr>`).join("");
+    const rows = TESTS.filter(t => t.category === c).map(t => `<tr><td>${esc(t.name)}</td><td>${esc(fastingText(t.fasting))}</td>${priceCell(t)}</tr>`).join("");
     return rows ? `<tr><th colspan="3" class="pt-3 text-left">${esc(c)}</th></tr>${rows}` : "";
   }).join("") + `<tr><th colspan="3" class="pt-3 text-left">Health Packages</th></tr>` +
-    PACKAGES.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(fastingText(p.fasting))}</td><td class="text-right">${inr(p.price)}</td></tr>`).join("");
+    PACKAGES.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(fastingText(p.fasting))}</td>${priceCell(p)}</tr>`).join("");
   document.getElementById("print-btn").addEventListener("click", () => window.print());
   document.getElementById("tray-clear").addEventListener("click", () => { Basket.clear(); draw(); renderTray(); });
 }
@@ -170,8 +180,8 @@ function initBook() {
   let chosen = fromUrl.length ? fromUrl : Basket.load();
 
   picker.innerHTML = `<option value="">+ Add a test or package</option>
-    <optgroup label="Health Packages">${PACKAGES.map(p => `<option value="pkg:${p.id}">${esc(p.name)} – ${inr(p.price)}</option>`).join("")}</optgroup>
-    ${CATEGORIES.map(c => `<optgroup label="${esc(c)}">${TESTS.filter(t => t.category === c).map(t => `<option value="${t.id}">${esc(t.name)} – ${inr(t.price)}</option>`).join("")}</optgroup>`).join("")}`;
+    <optgroup label="Health Packages">${PACKAGES.map(p => `<option value="pkg:${p.id}">${esc(p.name)}${p.price > 0 ? " – " + inr(p.price) : ""}</option>`).join("")}</optgroup>
+    ${CATEGORIES.map(c => `<optgroup label="${esc(c)}">${TESTS.filter(t => t.category === c).map(t => `<option value="${t.id}">${esc(t.name)}${t.price > 0 ? " – " + inr(t.price) : ""}</option>`).join("")}</optgroup>`).join("")}`;
   document.getElementById("f-slot").innerHTML = `<option value="">Select a slot</option>` + SITE.timeSlots.map(s => `<option>${esc(s)}</option>`).join("");
   const dateEl = document.getElementById("f-date");
   const today = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
@@ -181,11 +191,12 @@ function initBook() {
     const items = chosen.map(findItem);
     list.innerHTML = items.length ? items.map(i => `<li class="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2 text-sm">
         <span><span class="font-medium text-slate-900">${esc(i.name)}</span><span class="block text-xs text-slate-500">${esc(fastingText(i.fasting))}</span></span>
-        <span class="flex items-center gap-3"><span class="font-semibold">${inr(i.price)}</span><button type="button" data-remove="${i.key}" class="text-slate-400 hover:text-rose-600" aria-label="Remove">✕</button></span></li>`).join("")
+        <span class="flex items-center gap-3"><span class="font-semibold">${i.price > 0 ? inr(i.price) : ""}</span><button type="button" data-remove="${i.key}" class="text-slate-400 hover:text-rose-600" aria-label="Remove">✕</button></span></li>`).join("")
       : `<li class="rounded-lg border border-dashed border-slate-300 px-3 py-3 text-sm text-slate-500">No tests added yet. Pick from the list below, or choose "Not sure" and we'll help.</li>`;
-    const total = items.reduce((s, i) => s + i.price, 0);
-    totalEl.textContent = items.length ? inr(total) : "—";
-    hidden.value = items.map(i => i.name + " (" + inr(i.price) + ")").join(", ");
+    const total = totalOf(items);
+    totalEl.textContent = total ? inr(total) : "";
+    totalEl.parentElement.classList.toggle("hidden", !total);
+    hidden.value = items.map(withPrice).join(", ");
     const needFast = items.some(i => i.fasting);
     document.getElementById("fasting-tip").classList.toggle("hidden", !needFast);
     Basket.save(chosen);
@@ -208,7 +219,7 @@ function initBook() {
     }
     const d = Object.fromEntries(new FormData(form));
     const tests = (hidden.value || "") + (notSure ? (hidden.value ? " + " : "") + "Not sure / has prescription" : "");
-    const msg = `New Appointment Request\nName: ${d.patient_name}\nAge/Gender: ${d.age || "-"} ${d.gender || ""}\nMobile: +91 ${d.phone}\nTests: ${tests}\nTotal: ${totalEl.textContent}\nSlot: ${d.time_slot}${d.preferred_date ? "\nDate: " + d.preferred_date : ""}${d.notes ? "\nNotes: " + d.notes : ""}`;
+    const msg = `New Appointment Request\nName: ${d.patient_name}\nAge/Gender: ${d.age || "-"} ${d.gender || ""}\nMobile: +91 ${d.phone}\nTests: ${tests}${totalEl.textContent ? "\nTotal: " + totalEl.textContent : ""}\nSlot: ${d.time_slot}${d.preferred_date ? "\nDate: " + d.preferred_date : ""}${d.notes ? "\nNotes: " + d.notes : ""}`;
     window.open(waUrl(msg), "_blank");
     done();
   });
