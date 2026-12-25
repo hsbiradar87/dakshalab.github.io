@@ -1,39 +1,21 @@
 <!doctype html>
-<!-- This page's text lives below. Phone, address, hours & other settings: config.js. Tests, packages, FAQs: data.js. -->
-<html lang="en" class="loading">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/dakshalab.github.io/">
-<title>Page not found | Daksha Lab</title>
-<meta name="description" content="Page not found.">
-<meta name="theme-color" content="#0f766e">
-<meta property="og:title" content="Page not found | Daksha Lab">
-<meta property="og:description" content="Page not found.">
-<meta property="og:type" content="website">
-<link rel="icon" href="logo-drop.svg">
-<meta property="og:image" content="https://hsbiradar87.github.io/dakshalab.github.io/og-image.png">
-<link rel="stylesheet" href="styles.css">
+<title>Daksha Lab Bagalkot</title>
+<meta name="description" content="The Daksha Lab website has moved to https://dakshalabbgk.github.io/">
+<link rel="canonical" href="https://dakshalabbgk.github.io/">
+<meta property="og:title" content="Daksha Lab Bagalkot">
+<meta property="og:image" content="https://dakshalabbgk.github.io/og-image.png">
+<script>
+  // same page, search and section on the new address: /dakshalab.github.io/tests.html?q=sugar → /tests.html?q=sugar
+  location.replace("https://dakshalabbgk.github.io/" + location.pathname.split("/").slice(2).join("/") + location.search + location.hash);
+</script>
+<meta http-equiv="refresh" content="1; url=https://dakshalabbgk.github.io/">
 </head>
-<body class="bg-white font-sans text-slate-800 antialiased" data-page="404">
-<noscript><p class="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Please turn on JavaScript to see this page.</p></noscript>
-<div id="site-header"></div>
-<main>
-<section class="py-24">
-  <div class="mx-auto max-w-xl px-4 text-center">
-    <p class="text-6xl font-extrabold text-teal-700">404</p>
-    <h1 class="mt-4 text-2xl font-bold text-slate-900">{{text.notFound.title}}</h1>
-    <p class="mt-2 text-slate-600">{{text.notFound.text}}</p>
-    <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row"><a href="index.html" class="btn-primary !px-6">{{text.notFound.homeButton}}</a><a href="tests.html" class="btn-outline !px-6">{{text.notFound.testsButton}}</a></div>
-  </div>
-</section>
-
-</main>
-<div id="site-footer"></div>
-<script defer src="config.js"></script>
-<script defer src="data.js"></script>
-<script defer src="layout.js"></script>
-<script defer src="app.js"></script>
+<body style="font-family:sans-serif;text-align:center;padding:4rem 1rem">
+<p>The Daksha Lab website has moved.</p>
+<p><a href="https://dakshalabbgk.github.io/">Open the new website</a></p>
 </body>
 </html>

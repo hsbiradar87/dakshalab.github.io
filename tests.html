@@ -1,77 +1,21 @@
 <!doctype html>
-<!-- This page's text lives below. Phone, address, hours & other settings: config.js. Tests, packages, FAQs: data.js. -->
-<html lang="en" class="loading">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tests | Daksha Lab Bagalkot</title>
-<meta name="description" content="Blood tests in Bagalkot: CBC, thyroid, sugar, HbA1c, lipid, liver, kidney, vitamin tests and more, with fasting rules. Walk in or book an appointment.">
-<meta name="theme-color" content="#0f766e">
-<meta property="og:title" content="Tests | Daksha Lab Bagalkot">
-<meta property="og:description" content="Blood tests in Bagalkot: CBC, thyroid, sugar, HbA1c, lipid, liver, kidney, vitamin tests and more, with fasting rules. Walk in or book an appointment.">
-<meta property="og:type" content="website">
-<link rel="icon" href="logo-drop.svg">
-<meta property="og:image" content="https://hsbiradar87.github.io/dakshalab.github.io/og-image.png">
-<link rel="stylesheet" href="styles.css">
+<title>Daksha Lab Bagalkot</title>
+<meta name="description" content="The Daksha Lab website has moved to https://dakshalabbgk.github.io/">
+<link rel="canonical" href="https://dakshalabbgk.github.io/tests.html">
+<meta property="og:title" content="Daksha Lab Bagalkot">
+<meta property="og:image" content="https://dakshalabbgk.github.io/og-image.png">
+<script>
+  // same page, search and section on the new address: /dakshalab.github.io/tests.html?q=sugar → /tests.html?q=sugar
+  location.replace("https://dakshalabbgk.github.io/" + location.pathname.split("/").slice(2).join("/") + location.search + location.hash);
+</script>
+<meta http-equiv="refresh" content="1; url=https://dakshalabbgk.github.io/tests.html">
 </head>
-<body class="bg-white font-sans text-slate-800 antialiased" data-page="tests">
-<noscript><p class="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Please turn on JavaScript to see this page.</p></noscript>
-<div id="site-header"></div>
-<main>
-<section class="page-hero print:hidden">
-  <div class="mx-auto max-w-6xl px-4">
-    <h1 class="h1">{{text.tests.title}}</h1>
-    <p class="mt-2 max-w-2xl text-slate-600">{{text.tests.intro}}</p>
-  </div>
-</section>
-
-<section class="py-10 print:hidden">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="flex flex-col gap-3 md:flex-row md:items-center">
-      <input id="test-search" type="search" placeholder="{{text.tests.searchPlaceholder}}" class="field !mt-0 md:max-w-md" aria-label="Search tests">
-      <div class="flex items-center gap-3 md:ml-auto">
-        <label for="test-sort" class="text-sm text-slate-600">{{text.tests.sortLabel}}</label>
-        <select id="test-sort" class="field !mt-0 !w-auto">
-          <option value="">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option>
-        </select>
-        <button id="print-btn" type="button" class="btn-outline !py-2.5 text-sm">{{text.tests.printButton}}</button>
-      </div>
-    </div>
-    <div id="cat-chips" class="mt-4 flex gap-2 overflow-x-auto pb-2"></div>
-    <p id="result-count" class="mt-2 text-sm text-slate-500"></p>
-    <div id="test-grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-    <div id="no-results" class="hidden rounded-xl bg-slate-50 p-8 text-center">
-      <p class="font-semibold text-slate-800">{{text.tests.notFoundTitle}}</p>
-      <p class="mt-1 text-sm text-slate-600">{{text.tests.notFoundText}}</p>
-      <a data-wa="{{messages.testQuery}}" href="#" class="btn-wa mt-4 !px-5"><span data-icon="wa"></span>{{text.tests.notFoundButton}}</a>
-    </div>
-    <p class="mt-8 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">{{text.tests.note}} <a href="policies.html#disclaimer" class="font-semibold underline">Read more</a>.<br><br>{{text.tests.fastingNote}}</p>
-  </div>
-</section>
-
-<!-- printable price list (only visible when printing) -->
-<section class="hidden print:block">
-  <h1 class="text-2xl font-bold">{{text.tests.priceListTitle}}</h1>
-  <p class="text-sm"><span data-site="phoneDisplay"></span> · {{roomNo}}, {{locationShort}}</p>
-  <table class="mt-4 w-full text-sm"><thead><tr><th class="text-left">Test</th><th class="text-left">Fasting</th><th class="text-right">Price</th></tr></thead><tbody id="price-list"></tbody></table>
-</section>
-<div id="tray" class="fixed inset-x-0 bottom-[62px] z-40 hidden border-t border-teal-800 bg-teal-900 text-white shadow-2xl lg:bottom-0 print:hidden">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-    <div class="text-sm"><p class="font-semibold" data-count></p><p class="text-teal-200">Total <span class="font-bold text-white" data-total></span></p></div>
-    <div class="flex items-center gap-2">
-      <button id="tray-clear" type="button" class="hidden rounded-lg px-3 py-2 text-sm text-teal-100 hover:bg-white/10 sm:block">Clear</button>
-      <a data-book href="book.html" class="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-teal-900 hover:bg-teal-50">{{text.tests.trayBook}}</a>
-    </div>
-  </div>
-</div>
-
-
-</main>
-<div id="site-footer"></div>
-<script defer src="config.js"></script>
-<script defer src="data.js"></script>
-<script defer src="layout.js"></script>
-<script defer src="app.js"></script>
+<body style="font-family:sans-serif;text-align:center;padding:4rem 1rem">
+<p>The Daksha Lab website has moved.</p>
+<p><a href="https://dakshalabbgk.github.io/tests.html">Open the new website</a></p>
 </body>
 </html>

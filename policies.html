@@ -1,40 +1,21 @@
 <!doctype html>
-<!-- This page's text lives below. Phone, address, hours & other settings: config.js. Tests, packages, FAQs: data.js. -->
-<html lang="en" class="loading">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Policies &amp; Disclaimers | Daksha Lab Bagalkot</title>
-<meta name="description" content="Medical disclaimer, privacy policy, terms of use and cancellation & refund policy of Daksha Lab, Bagalkot.">
-<meta name="theme-color" content="#0f766e">
-<meta property="og:title" content="Policies &amp; Disclaimers | Daksha Lab Bagalkot">
-<meta property="og:description" content="Medical disclaimer, privacy policy, terms of use and cancellation & refund policy of Daksha Lab, Bagalkot.">
-<meta property="og:type" content="website">
-<link rel="icon" href="logo-drop.svg">
-<meta property="og:image" content="https://hsbiradar87.github.io/dakshalab.github.io/og-image.png">
-<link rel="stylesheet" href="styles.css">
+<title>Daksha Lab Bagalkot</title>
+<meta name="description" content="The Daksha Lab website has moved to https://dakshalabbgk.github.io/">
+<link rel="canonical" href="https://dakshalabbgk.github.io/policies.html">
+<meta property="og:title" content="Daksha Lab Bagalkot">
+<meta property="og:image" content="https://dakshalabbgk.github.io/og-image.png">
+<script>
+  // same page, search and section on the new address: /dakshalab.github.io/tests.html?q=sugar → /tests.html?q=sugar
+  location.replace("https://dakshalabbgk.github.io/" + location.pathname.split("/").slice(2).join("/") + location.search + location.hash);
+</script>
+<meta http-equiv="refresh" content="1; url=https://dakshalabbgk.github.io/policies.html">
 </head>
-<body class="bg-white font-sans text-slate-800 antialiased" data-page="policies">
-<noscript><p class="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Please turn on JavaScript to see this page.</p></noscript>
-<div id="site-header"></div>
-<main>
-<section class="page-hero">
-  <div class="mx-auto max-w-6xl px-4">
-    <h1 class="h1">{{text.policies.title}}</h1>
-    <p class="mt-2 max-w-2xl text-slate-600">{{text.policies.intro}}</p>
-    <nav id="policy-nav" class="mt-5 flex flex-wrap gap-2 text-sm" aria-label="On this page"></nav>
-  </div>
-</section>
-<section class="py-12">
-  <div id="policy-sections" class="mx-auto max-w-3xl space-y-12 px-4 text-slate-700"></div>
-</section>
-
-</main>
-<div id="site-footer"></div>
-<script defer src="config.js"></script>
-<script defer src="data.js"></script>
-<script defer src="layout.js"></script>
-<script defer src="app.js"></script>
+<body style="font-family:sans-serif;text-align:center;padding:4rem 1rem">
+<p>The Daksha Lab website has moved.</p>
+<p><a href="https://dakshalabbgk.github.io/policies.html">Open the new website</a></p>
 </body>
 </html>
