@@ -1,8 +1,9 @@
 <!doctype html>
 <!-- This page's text lives below. Phone, address, hours & other settings: config.js. Tests, packages, FAQs: data.js. -->
-<html lang="en">
+<html lang="en" class="loading">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Health Checkup Packages | Daksha Lab Bagalkot</title>
 <meta name="description" content="Full body health checkup packages in Bagalkot from ₹999: Executive, Women's Wellness, Senior Citizen, Diabetes Care and Fever Panel.">
@@ -11,10 +12,11 @@
 <meta property="og:description" content="Full body health checkup packages in Bagalkot from ₹999: Executive, Women's Wellness, Senior Citizen, Diabetes Care and Fever Panel.">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo-drop.svg">
-<meta property="og:image" content="https://dakshalab.github.io/og-image.png">
+<meta property="og:image" content="https://hsbiradar87.github.io/dakshalab.github.io/og-image.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bg-white font-sans text-slate-800 antialiased" data-page="packages">
+<noscript><p class="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Please turn on JavaScript to see this page.</p></noscript>
 <div id="site-header"></div>
 <main>
 <section class="page-hero">
@@ -36,9 +38,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="config.js"></script>
-<script src="data.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
+<script defer src="config.js"></script>
+<script defer src="data.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

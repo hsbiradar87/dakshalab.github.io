@@ -98,7 +98,7 @@ function renderHeader() {
   <header class="sticky top-0 z-40 border-b border-slate-200 bg-white">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
       <a href="index.html" class="flex items-center gap-2">
-        ${SITE.logo ? `<img src="${esc(SITE.logo)}" alt="${esc(SITE.name)} logo" class="h-10 w-10 rounded-lg object-contain">` : `<span class="grid h-9 w-9 place-items-center rounded-lg bg-teal-700 text-white">${ICON.flask}</span>`}
+        ${SITE.logo ? `<img src="${esc(SITE.logo)}" alt="${esc(SITE.name)} logo" width="40" height="40" class="h-10 w-10 rounded-lg object-contain">` : `<span class="grid h-9 w-9 place-items-center rounded-lg bg-teal-700 text-white">${ICON.flask}</span>`}
         <span class="leading-tight"><span class="block text-lg font-bold text-slate-900">${esc(SITE.name)}</span><span class="block text-xs text-slate-500">${esc(SITE.tagline)}</span></span>
       </a>
       <nav class="hidden items-center gap-6 text-sm lg:flex">${links}</nav>
@@ -129,7 +129,7 @@ function renderFooter() {
   <footer class="bg-slate-900 pb-20 text-slate-300 lg:pb-0">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <p class="flex items-center gap-2 text-lg font-bold text-white">${SITE.logo ? `<img src="${esc(SITE.logo)}" alt="" class="h-8 w-8 object-contain">` : ""}${esc(SITE.name)}</p>
+        <p class="flex items-center gap-2 text-lg font-bold text-white">${SITE.logo ? `<img src="${esc(SITE.logo)}" alt="" width="32" height="32" class="h-8 w-8 object-contain">` : ""}${esc(SITE.name)}</p>
         <p class="mt-1 text-sm">${esc(SITE.tagline)}</p>
         <address class="mt-4 text-sm not-italic leading-relaxed">${SITE.addressLines.map(esc).join("<br>")}<br>${esc(SITE.landmark)}</address>
         <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold"><a href="${directionsUrl()}" target="_blank" rel="noopener" class="text-teal-300 hover:underline">${esc(NAV_T.directions || "Get directions →")}</a><a href="${SITE.hospital.mapsLink}" target="_blank" rel="noopener" class="text-slate-300 hover:underline">${esc(SITE.hospital.name)} on Maps</a></div>
@@ -270,6 +270,9 @@ function renderLocation() {
     </div>`;
   });
 }
+
+/* the grey loading shapes are normally removed at the end of app.js; this is the safety net */
+window.addEventListener("load", () => document.documentElement.classList.remove("loading"));
 
 renderLists();
 fillTemplates();

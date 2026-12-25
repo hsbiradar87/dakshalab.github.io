@@ -1,8 +1,9 @@
 <!doctype html>
 <!-- This page's text lives below. Phone, address, hours & other settings: config.js. Tests, packages, FAQs: data.js. -->
-<html lang="en">
+<html lang="en" class="loading">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daksha Lab Bagalkot | Diagnostic Lab inside Ashirwad Hospital, Navanagar Road</title>
 <meta name="description" content="Accurate blood tests and health checkups in Bagalkot, reviewed by qualified pathologists. Inside Ashirwad Hospital, Navanagar Road. Walk in or book an appointment; same-day reports on WhatsApp.">
@@ -11,10 +12,11 @@
 <meta property="og:description" content="Accurate blood tests and health checkups in Bagalkot, reviewed by qualified pathologists. Inside Ashirwad Hospital, Navanagar Road. Walk in or book an appointment; same-day reports on WhatsApp.">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo-drop.svg">
-<meta property="og:image" content="https://dakshalab.github.io/og-image.png">
+<meta property="og:image" content="https://hsbiradar87.github.io/dakshalab.github.io/og-image.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bg-white font-sans text-slate-800 antialiased" data-page="home">
+<noscript><p class="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Please turn on JavaScript to see this page.</p></noscript>
 <div id="site-header"></div>
 <main>
 <!-- HERO -->
@@ -40,7 +42,7 @@
       <div class="mt-6 grid grid-cols-2 gap-3"><a data-tel href="#" class="btn-outline !py-3">📞 Call</a><a href="book.html" class="btn-primary !py-3">Book Online</a></div>
     </div>
   </div>
-  <div id="home-banner" class="hidden mx-auto max-w-6xl px-4 pb-8"><img src="" alt="" class="h-40 w-full rounded-2xl object-cover object-center shadow-sm ring-1 ring-slate-200 sm:h-56 md:h-72"></div>
+  <div id="home-banner" class="hidden mx-auto max-w-6xl px-4 pb-8"><img src="" alt="" width="1600" height="520" loading="lazy" decoding="async" class="h-40 w-full rounded-2xl object-cover object-center shadow-sm ring-1 ring-slate-200 sm:h-56 md:h-72"></div>
   <div class="border-y border-slate-200 bg-white">
     <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-6 text-sm font-semibold text-slate-800 md:grid-cols-4" id="home-trust"></div>
   </div>
@@ -117,9 +119,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="config.js"></script>
-<script src="data.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
+<script defer src="config.js"></script>
+<script defer src="data.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

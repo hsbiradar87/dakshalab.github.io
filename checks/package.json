@@ -1,0 +1,6 @@
+{
+  "name": "dakshalab-site-checks",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "playwright": "1.63.0" }
+}

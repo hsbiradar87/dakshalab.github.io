@@ -22,3 +22,20 @@
   .cat-chip.is-active { @apply bg-teal-700 text-white ring-teal-700; }
 }
 @media print { header, footer, nav { display: none !important; } }
+
+/* Loading shapes: grey outline of a page, shown until app.js has filled everything in.
+   The real page stays invisible until then, so visitors never see raw {{text}} or a jumping layout. */
+.loading body > * { visibility: hidden; }
+.loading body > noscript, .loading body > noscript * { visibility: visible; }
+.loading body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; margin: 0 auto; max-width: 72rem; background-repeat: no-repeat;
+  --bar: linear-gradient(var(--color-slate-200) 0 0); --box: linear-gradient(var(--color-slate-100) 0 0);
+  background-image: var(--bar), var(--bar), var(--bar), var(--box), var(--box);
+  background-position: 1rem 1.25rem, 1rem 7.5rem, 1rem 11rem, 1rem 15rem, 1rem 28rem;
+  background-size: 10rem 2rem, min(28rem, 80%) 2.25rem, min(36rem, 65%) 1.25rem, calc(100% - 2rem) 11rem, calc(100% - 2rem) 11rem;
+}
+
+/* Soft fade between pages (browsers without support just change page) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } html { scroll-behavior: auto !important; } }

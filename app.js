@@ -4,6 +4,9 @@
    FAQ, contact hours. Content comes from data.js – no need to edit here.
    ===================================================================== */
 
+/* ---------- wait until typing pauses before running fn ---------- */
+const debounce = (fn, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
+
 /* ---------- lookup: tests by id, packages by "pkg:id" ---------- */
 function findItem(key) {
   if (key.startsWith("pkg:")) { const p = PACKAGES.find(x => x.id === key.slice(4)); return p && { key, name: p.name, price: p.price, fasting: p.fasting }; }
@@ -130,7 +133,7 @@ function initTests() {
     chips.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("is-active", b.dataset.cat === cat));
   };
   chips.addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; draw(); } });
-  search.addEventListener("input", draw);
+  search.addEventListener("input", debounce(draw, 150));
   sort.addEventListener("change", draw);
   const initial = new URLSearchParams(location.search).get("q");
   if (initial) search.value = initial;
@@ -317,7 +320,7 @@ function renderGallery() {
   sec.classList.remove("hidden");
   document.getElementById("gallery").innerHTML = own.map(g => `
     <figure class="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200">
-      <img src="${esc(g.src)}" alt="${esc(tpl(g.caption || SITE.name))}" loading="lazy" class="aspect-[4/3] w-full object-cover">
+      <img src="${esc(g.src)}" alt="${esc(tpl(g.caption || SITE.name))}" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
       ${g.caption ? `<figcaption class="px-4 py-2 text-sm text-slate-600">${esc(tpl(g.caption))}</figcaption>` : ""}
     </figure>`).join("");
   document.getElementById("gallery-more").href = SITE.mapsLink;
@@ -347,3 +350,9 @@ renderTextLists();
 renderReviews();
 renderGallery();
 ({ home: initHome, tests: initTests, packages: initPackages, book: initBook, faq: initFaq, contact: initContact, about: initAbout, policies: initPolicies }[document.body.dataset.page] || (() => {}))();
+
+/* ---------- page is filled in: remove the grey loading shapes ---------- */
+document.documentElement.classList.remove("loading");
+
+/* ---------- saved copy of the site for slow or lost connections (sw.js) ---------- */
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

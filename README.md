@@ -1,10 +1,10 @@
 # Daksha Lab, Bagalkot: Website
 
-- Website: https://dakshalab.github.io/
-- Admin page: https://dakshalab.github.io/dakshalab-bagalkot-admin.html
+- Website: https://hsbiradar87.github.io/dakshalab.github.io/
+- Admin page: https://hsbiradar87.github.io/dakshalab.github.io/dakshalab-bagalkot-admin.html
 
 Free static website hosted on GitHub Pages:
-https://(your site address)
+https://hsbiradar87.github.io/dakshalab.github.io/
 
 ## Admin page (easiest way to update)
 
@@ -36,7 +36,9 @@ The admin page cannot publish by itself; only someone signed in to GitHub can up
 | styles.css | Compiled design (do not edit by hand) | Never by hand |
 | input.css | Design source: colours, buttons, cards | Changing the look |
 | logo-drop.svg, logo-flask.svg, logo-hex.svg, banner-bagalkot.svg, og-image.png | Logos, Home banner, link-preview image | Choose logo/banner in the admin page |
-| photo-*.jpg, logo.png | Photos/logo uploaded via the admin page | Upload with the admin zip |
+| photo-*.webp / .jpg, logo.png | Photos/logo uploaded via the admin page | Upload with the admin zip |
+| sw.js | Keeps a saved copy of the site on visitors' phones for slow or lost connections. Prices and settings are always fetched fresh first | Adding a page (add it to `FILES`) |
+| checks/, .github/workflows/site-checks.yml | Automatic checks, run after every update | Adding a feature |
 | robots.txt, sitemap.xml | Help Google find the pages | Website address changes |
 
 ### Using settings inside page text
@@ -51,6 +53,23 @@ If you change the lab or hospital name, ask Claude to rebuild so those update to
 1. Open the file on GitHub (config.js for settings, data.js for tests/prices) and tap the pencil icon ✏️.
 2. Change only the text inside "quotes" or the numbers.
 3. Tap **Commit changes**. The site updates in 1–2 minutes.
+
+## If an update breaks something
+
+Every update is checked automatically in about 2 minutes: prices, links, search, booking and the
+admin page. A red ✗ next to the update on GitHub (you also get an email) means a check failed.
+
+To go back: on GitHub open **config.js** (or data.js) → **History** → pick the last good version →
+**View file** → copy it, then edit the current file, paste over it and **Commit changes**. GitHub keeps every
+earlier version, so nothing is ever lost.
+
+To run the checks on a computer: `cd checks && npm ci && npx playwright install chromium && npm test`
+
+## Website address
+
+The address is written in config.js (`siteUrl`), sitemap.xml, robots.txt, the `og:image` line of each page
+and the `<base>` line of 404.html. If the repository is renamed or a domain is added, change all of them;
+the automatic checks fail if config.js, the sitemap, the Home page and 404.html do not match.
 
 ## Appointment form
 

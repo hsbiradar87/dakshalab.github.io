@@ -137,7 +137,9 @@ async function resizeImage(file, maxSide, type) {
   const k = Math.min(1, maxSide / Math.max(img.width, img.height));
   const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-  return new Promise(res => c.toBlob(res, type, 0.9));
+  const toBlob = t => new Promise(res => c.toBlob(res, t, 0.85));
+  const b = await toBlob(type);
+  return b && b.type === type ? b : toBlob("image/jpeg"); // some browsers (older Safari) cannot save WebP
 }
 
 /* ---------- sections ---------- */
@@ -272,7 +274,7 @@ const SECTIONS = {
     own.innerHTML = `<label class="btn-primary w-full cursor-pointer !py-3">📷 Upload photos<input type="file" accept="image/*" multiple class="hidden"></label><p class="text-xs text-slate-500">Photos are resized automatically. Don't upload patient faces or reports without written consent.</p>`;
     own.querySelector("input").addEventListener("change", async e => {
       for (const f of e.target.files) {
-        try { const b = await resizeImage(f, 1600, "image/jpeg"); const n = "photo-" + Date.now() + "-" + Math.floor(Math.random() * 1000) + ".jpg"; S.files[n] = b; S.data.GALLERY.push({ src: n, caption: "" }); } catch { alert("Could not read " + f.name); }
+        try { const b = await resizeImage(f, 1600, "image/webp"); const n = "photo-" + Date.now() + "-" + Math.floor(Math.random() * 1000) + (b.type === "image/webp" ? ".webp" : ".jpg"); S.files[n] = b; S.data.GALLERY.push({ src: n, caption: "" }); } catch { alert("Could not read " + f.name); }
       }
       changed(); show("Logo & Photos");
     });
