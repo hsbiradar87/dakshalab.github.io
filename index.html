@@ -1,127 +1,21 @@
 <!doctype html>
-<!-- This page's text lives below. Phone, address, hours & other settings: config.js. Tests, packages, FAQs: data.js. -->
-<html lang="en" class="loading">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daksha Lab Bagalkot | Diagnostic Lab inside Ashirwad Hospital, Navanagar Road</title>
-<meta name="description" content="Accurate blood tests and health checkups in Bagalkot, reviewed by qualified pathologists. Inside Ashirwad Hospital, Navanagar Road. Walk in or book an appointment; same-day reports on WhatsApp.">
-<meta name="theme-color" content="#0f766e">
-<meta property="og:title" content="Daksha Lab Bagalkot | Diagnostic Lab inside Ashirwad Hospital, Navanagar Road">
-<meta property="og:description" content="Accurate blood tests and health checkups in Bagalkot, reviewed by qualified pathologists. Inside Ashirwad Hospital, Navanagar Road. Walk in or book an appointment; same-day reports on WhatsApp.">
-<meta property="og:type" content="website">
-<link rel="icon" href="logo-drop.svg">
-<meta property="og:image" content="https://hsbiradar87.github.io/dakshalab.github.io/og-image.png">
-<link rel="stylesheet" href="styles.css">
+<title>Daksha Lab Bagalkot</title>
+<meta name="description" content="The Daksha Lab website has moved to https://dakshalabbgk.github.io/">
+<link rel="canonical" href="https://dakshalabbgk.github.io/">
+<meta property="og:title" content="Daksha Lab Bagalkot">
+<meta property="og:image" content="https://dakshalabbgk.github.io/og-image.png">
+<script>
+  // same page, search and section on the new address: /dakshalab.github.io/tests.html?q=sugar → /tests.html?q=sugar
+  location.replace("https://dakshalabbgk.github.io/" + location.pathname.split("/").slice(2).join("/") + location.search + location.hash);
+</script>
+<meta http-equiv="refresh" content="1; url=https://dakshalabbgk.github.io/">
 </head>
-<body class="bg-white font-sans text-slate-800 antialiased" data-page="home">
-<noscript><p class="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Please turn on JavaScript to see this page.</p></noscript>
-<div id="site-header"></div>
-<main>
-<!-- HERO -->
-<section class="bg-gradient-to-b from-teal-50 to-white">
-  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-20">
-    <div>
-      <p class="chip bg-white text-teal-800 ring-1 ring-teal-200"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> {{text.home.badge}}</p>
-      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">{{text.home.title}} <span class="text-teal-700">{{text.home.titleHighlight}}</span></h1>
-      <p class="mt-3 text-lg font-medium text-teal-800" lang="kn" data-site="kannadaTagline"></p>
-      <p class="mt-4 max-w-xl text-slate-600">{{text.home.intro}}</p>
-      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-        <a data-wa="{{messages.book}}" href="#" class="btn-wa !px-6 !py-3.5"><span data-icon="wa"></span>{{text.home.waButton}}</a>
-        <a href="tests.html" class="btn-outline !px-6 !py-3.5">{{text.home.testsButton}}</a>
-      </div>
-      <form action="tests.html" class="mt-6 flex max-w-md overflow-hidden rounded-xl bg-white ring-1 ring-slate-300 focus-within:ring-2 focus-within:ring-teal-600">
-        <input name="q" type="search" placeholder="{{text.home.searchPlaceholder}}" class="w-full px-4 py-3 text-sm outline-none" aria-label="Search tests">
-        <button class="bg-teal-700 px-4 text-sm font-semibold text-white">Search</button>
-      </form>
-    </div>
-    <div class="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-200">
-      <p class="text-sm font-semibold text-slate-500">{{text.home.stepsTitle}}</p>
-      <ol id="home-steps" class="mt-4 space-y-4"></ol>
-      <div class="mt-6 grid grid-cols-2 gap-3"><a data-tel href="#" class="btn-outline !py-3">📞 Call</a><a href="book.html" class="btn-primary !py-3">Book Online</a></div>
-    </div>
-  </div>
-  <div id="home-banner" class="hidden mx-auto max-w-6xl px-4 pb-8"><img src="" alt="" width="1600" height="520" loading="lazy" decoding="async" class="h-40 w-full rounded-2xl object-cover object-center shadow-sm ring-1 ring-slate-200 sm:h-56 md:h-72"></div>
-  <div class="border-y border-slate-200 bg-white">
-    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-6 text-sm font-semibold text-slate-800 md:grid-cols-4" id="home-trust"></div>
-  </div>
-</section>
-
-<!-- POPULAR TESTS -->
-<section class="py-16">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div><h2 class="h2">{{text.home.popularTitle}}</h2><p class="mt-2 text-slate-600">{{text.home.popularIntro}}</p></div>
-      <a href="tests.html" class="font-semibold text-teal-700 hover:underline">See all tests →</a>
-    </div>
-    <div id="popular-tests" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-  </div>
-</section>
-
-<!-- PACKAGES -->
-<section class="bg-slate-50 py-16">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div><h2 class="h2">{{text.home.packagesTitle}}</h2><p class="mt-2 text-slate-600">{{text.home.packagesIntro}}</p></div>
-      <a href="packages.html" class="font-semibold text-teal-700 hover:underline">Compare all packages →</a>
-    </div>
-    <div id="home-packages" class="mt-10 grid gap-6 md:grid-cols-3"></div>
-  </div>
-</section>
-
-<!-- WHY US -->
-<section class="py-16">
-  <div class="mx-auto max-w-6xl px-4">
-    <h2 class="h2">{{text.home.whyTitle}}</h2>
-    <div id="home-why" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="py-16">
-  <div class="mx-auto max-w-6xl px-4">
-    <h2 class="h2">{{text.home.reviewsTitle}}</h2>
-    <div id="reviews" class="mt-6"><p class="text-sm text-slate-500">Loading reviews…</p></div>
-  </div>
-</section>
-
-<!-- FIND US -->
-<section class="bg-slate-50 py-16">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div><h2 class="h2">{{text.home.findTitle}}</h2><p class="mt-2 text-slate-600">{{text.home.findIntro}}</p></div>
-      <a href="contact.html" class="font-semibold text-teal-700 hover:underline">Hours &amp; contact →</a>
-    </div>
-    <div class="mt-8" data-location="full"></div>
-  </div>
-</section>
-
-<!-- PRESCRIPTION CTA -->
-<section class="py-16">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="flex flex-col items-start justify-between gap-6 rounded-3xl bg-teal-900 p-8 text-white md:flex-row md:items-center">
-      <div><h2 class="text-2xl font-bold">{{text.home.rxTitle}}</h2><p class="mt-1 text-teal-100">{{text.home.rxText}}</p></div>
-      <a data-wa="{{messages.prescription}}" href="#" class="btn-wa shrink-0 !px-6 !py-3.5"><span data-icon="wa"></span>{{text.home.rxButton}}</a>
-    </div>
-  </div>
-</section>
-<div id="tray" class="fixed inset-x-0 bottom-[62px] z-40 hidden border-t border-teal-800 bg-teal-900 text-white shadow-2xl lg:bottom-0 print:hidden">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-    <div class="text-sm"><p class="font-semibold" data-count></p><p class="text-teal-200">Total <span class="font-bold text-white" data-total></span></p></div>
-    <div class="flex items-center gap-2">
-      <button id="tray-clear" type="button" class="hidden rounded-lg px-3 py-2 text-sm text-teal-100 hover:bg-white/10 sm:block">Clear</button>
-      <a data-book href="book.html" class="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-teal-900 hover:bg-teal-50">{{text.tests.trayBook}}</a>
-    </div>
-  </div>
-</div>
-
-
-</main>
-<div id="site-footer"></div>
-<script defer src="config.js"></script>
-<script defer src="data.js"></script>
-<script defer src="layout.js"></script>
-<script defer src="app.js"></script>
+<body style="font-family:sans-serif;text-align:center;padding:4rem 1rem">
+<p>The Daksha Lab website has moved.</p>
+<p><a href="https://dakshalabbgk.github.io/">Open the new website</a></p>
 </body>
 </html>

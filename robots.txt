@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://hsbiradar87.github.io/dakshalab.github.io/sitemap.xml

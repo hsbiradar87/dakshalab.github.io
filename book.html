@@ -1,92 +1,21 @@
 <!doctype html>
-<!-- This page's text lives below. Phone, address, hours & other settings: config.js. Tests, packages, FAQs: data.js. -->
-<html lang="en" class="loading">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-src https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book an Appointment | Daksha Lab Bagalkot</title>
-<meta name="description" content="Book a lab appointment at Daksha Lab, inside Ashirwad Hospital, Navanagar Road, Bagalkot. Choose tests and a time online, on WhatsApp or by phone.">
-<meta name="theme-color" content="#0f766e">
-<meta property="og:title" content="Book an Appointment | Daksha Lab Bagalkot">
-<meta property="og:description" content="Book a lab appointment at Daksha Lab, inside Ashirwad Hospital, Navanagar Road, Bagalkot. Choose tests and a time online, on WhatsApp or by phone.">
-<meta property="og:type" content="website">
-<link rel="icon" href="logo-drop.svg">
-<meta property="og:image" content="https://hsbiradar87.github.io/dakshalab.github.io/og-image.png">
-<link rel="stylesheet" href="styles.css">
+<title>Daksha Lab Bagalkot</title>
+<meta name="description" content="The Daksha Lab website has moved to https://dakshalabbgk.github.io/">
+<link rel="canonical" href="https://dakshalabbgk.github.io/book.html">
+<meta property="og:title" content="Daksha Lab Bagalkot">
+<meta property="og:image" content="https://dakshalabbgk.github.io/og-image.png">
+<script>
+  // same page, search and section on the new address: /dakshalab.github.io/tests.html?q=sugar → /tests.html?q=sugar
+  location.replace("https://dakshalabbgk.github.io/" + location.pathname.split("/").slice(2).join("/") + location.search + location.hash);
+</script>
+<meta http-equiv="refresh" content="1; url=https://dakshalabbgk.github.io/book.html">
 </head>
-<body class="bg-white font-sans text-slate-800 antialiased" data-page="book">
-<noscript><p class="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Please turn on JavaScript to see this page.</p></noscript>
-<div id="site-header"></div>
-<main>
-<section class="page-hero">
-  <div class="mx-auto max-w-6xl px-4">
-    <h1 class="h1">{{text.book.title}}</h1>
-    <p class="mt-2 max-w-2xl text-slate-600">{{text.book.intro}} Prefer to talk? <a data-tel href="#" class="font-semibold text-teal-700 hover:underline">Call us</a> or <a data-wa="{{messages.book}}" href="#" class="font-semibold text-green-700 hover:underline">WhatsApp us</a>.</p>
-  </div>
-</section>
-<section class="py-12">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-5">
-    <form id="booking-form" novalidate class="space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-3">
-      <input type="hidden" name="subject" value="New Appointment Request – {{name}}">
-      <input type="hidden" name="from_name" value="{{name}} Website">
-      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
-      <input type="hidden" id="f-tests" name="tests_selected">
-
-      <fieldset>
-        <legend class="text-sm font-semibold text-slate-900">{{text.book.step1}}</legend>
-        <ul id="selected-list" class="mt-2 space-y-2"></ul>
-        <select id="f-add" class="field" aria-label="Add a test or package"></select>
-        <div class="mt-3 flex items-center justify-between text-sm"><label class="flex items-center gap-2 text-slate-600"><input id="f-notsure" type="checkbox" class="h-4 w-4 accent-teal-700"> {{text.book.notSure}}</label><span>Estimated: <strong id="selected-total" class="text-slate-900"></strong></span></div>
-        <p id="fasting-tip" class="mt-3 hidden rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{{text.book.fastingTip}}</p>
-      </fieldset>
-
-      <fieldset class="space-y-4">
-        <legend class="text-sm font-semibold text-slate-900">{{text.book.step2}}</legend>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div><label for="f-name" class="label">Patient Name *</label><input id="f-name" name="patient_name" type="text" required autocomplete="name" class="field"></div>
-          <div><label for="f-phone" class="label">Mobile Number *</label>
-            <div class="mt-1 flex"><span class="inline-flex items-center rounded-l-lg bg-slate-100 px-3 text-sm text-slate-600 ring-1 ring-slate-300">+91</span>
-            <input id="f-phone" name="phone" type="tel" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" class="field !mt-0 !rounded-l-none"></div></div>
-          <div><label for="f-age" class="label">Age</label><input id="f-age" name="age" type="number" min="0" max="120" inputmode="numeric" class="field"></div>
-          <div><label for="f-gender" class="label">Gender</label><select id="f-gender" name="gender" class="field"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
-        </div>
-      </fieldset>
-
-      <fieldset class="space-y-4">
-        <legend class="text-sm font-semibold text-slate-900">{{text.book.step3}}</legend>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div><label for="f-date" class="label">Preferred Date *</label><input id="f-date" name="preferred_date" type="date" required class="field"></div>
-          <div><label for="f-slot" class="label">Preferred Time Slot *</label><select id="f-slot" name="time_slot" required class="field"></select></div>
-        </div>
-        <div><label for="f-notes" class="label">Notes (optional)</label><input id="f-notes" name="notes" type="text" placeholder="e.g. elderly patient, call before coming" class="field"></div>
-      </fieldset>
-
-      <label class="flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" name="consent" required class="mt-1 h-4 w-4 accent-teal-700"> {{text.book.consent}} <a href="policies.html#privacy" target="_blank" class="font-semibold text-teal-700 underline">Privacy Policy</a></label>
-      <p class="text-xs text-slate-500">{{text.book.requestNote}}</p>
-      <p id="form-error" class="hidden rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert"></p>
-      <button type="submit" class="btn-primary w-full !py-3.5">{{text.book.submit}}</button>
-      <div id="thank-you" class="hidden rounded-2xl bg-emerald-50 p-6 text-center ring-1 ring-emerald-200" role="status">
-        <p class="text-2xl">✅</p><h2 class="mt-2 text-xl font-bold text-emerald-900">{{text.book.thanksTitle}}</h2>
-        <p class="mt-1 text-emerald-800">{{text.book.thanksText}}</p>
-      </div>
-    </form>
-
-    <aside class="space-y-6 lg:col-span-2">
-      <div data-location="compact"></div>
-      <div class="card"><h2 class="font-semibold text-slate-900">{{text.book.beforeTitle}}</h2>
-        <ul class="mt-3 space-y-2 text-sm text-slate-700" data-list="text.book.before"><template><li>• {{.}}</li></template></ul></div>
-      <div class="rounded-2xl bg-green-50 p-6 ring-1 ring-green-200"><h2 class="font-semibold text-green-900">{{text.book.waTitle}}</h2><p class="mt-1 text-sm text-green-800">{{text.book.waText}}</p>
-        <a data-wa="{{messages.book}}" href="#" class="btn-wa mt-4 w-full"><span data-icon="wa"></span>{{text.book.waButton}}</a></div>
-    </aside>
-  </div>
-</section>
-
-</main>
-<div id="site-footer"></div>
-<script defer src="config.js"></script>
-<script defer src="data.js"></script>
-<script defer src="layout.js"></script>
-<script defer src="app.js"></script>
+<body style="font-family:sans-serif;text-align:center;padding:4rem 1rem">
+<p>The Daksha Lab website has moved.</p>
+<p><a href="https://dakshalabbgk.github.io/book.html">Open the new website</a></p>
 </body>
 </html>
